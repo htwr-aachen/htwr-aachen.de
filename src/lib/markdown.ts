@@ -1,7 +1,7 @@
 // @ts-expect-error i dont know why the type is bugged :/
 import rehypeFigure from "@microflash/rehype-figure";
 import rehypeShiki from "@shikijs/rehype";
-import type { SerializeOptions } from "node_modules/next-mdx-remote/dist/types";
+import type { MDXRemoteProps } from "next-mdx-remote/rsc";
 import rehypeDocument from "rehype-document";
 import rehypeKatex from "rehype-katex";
 import rehypeSlug from "rehype-slug";
@@ -14,7 +14,7 @@ import { unified } from "unified";
 import { untypedHighlighterConfig } from "./highlighting";
 import customRemarkHint from "./remark";
 
-export const mdxOptions: SerializeOptions = {
+export const mdxOptions: NonNullable<MDXRemoteProps["options"]> = {
 	mdxOptions: {
 		remarkPlugins: [remarkMath, remarkGfm, customRemarkHint],
 		rehypePlugins: [

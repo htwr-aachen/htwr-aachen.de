@@ -30,7 +30,7 @@
 		"noEmit": true,
 		"isolatedModules": true,
 		"incremental": true,
-		"baseUrl": ".",
+		"types": ["node", "jest", "react"],
 		"paths": {
 			"@/*": ["./src/*"],
 			"@/public/*": ["./public/*"],

@@ -101,8 +101,10 @@ function normalize(strArray: string[]) {
  * This works similar to `path.join` but you shouldn't use `path.join` for urls since it works
  * differently depending on the operating system and also doesn't work for some cases.
  */
-export default function urlJoin(...parts: string[]) {
-	const array = Array.from(Array.isArray(parts[0]) ? parts[0] : parts);
+export default function urlJoin(...parts: unknown[]) {
+	const array = Array.from(
+		Array.isArray(parts[0]) ? parts[0] : parts,
+	) as string[];
 	return normalize(array);
 }
 
